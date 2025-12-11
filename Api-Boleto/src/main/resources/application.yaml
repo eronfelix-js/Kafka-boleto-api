@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/validate_boleto
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # create | update | validate | none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Conexões otimizadas
+  datasource.hikari:
+    maximum-pool-size: 10
+    minimum-idle: 2
+    idle-timeout: 10000
+    connection-timeout: 20000
+    max-lifetime: 1800000
+
+  kafka:
+    bootstrap-servers: localhost:19092
+    topico-boleto: topico-boleto
+    topico-notificacao: topico-notificacao
+    properties:
+      schema.registry.url: http://localhost:8081
+      specific.avro.reader: true
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+
+server:
+  port: 8282
